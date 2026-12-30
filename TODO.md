@@ -10,23 +10,16 @@ The backlog: what's next, ideas for later, and what 2.0 finished. Each item has 
 ## 🐛 Known issues
 
 - [ ] **Pump has no coolant temperature**: `pumpTemp=Value18` points at a sensor HWiNFO no longer reports (`!` on the sensors page). The H100i pump's RPM is the board's CPU fan header (`pumpRpm=Value7`, which Fan 1 reads too). For coolant temperature, HWiNFO has to read the H100i over USB (iCUE may block it); otherwise the Pump gauge stays unloaded
-- [ ] **UsageMonitor crashes Rainmeter 4.5.28** on this PC. Until a fixed release:
-  - CPU top process uses AdvancedCPU, every 30 s (~20 % of a core at 3 s)
-  - Core gauges show the base clock (PerfMon can't read "Actual Frequency")
-  - Drive activity uses PerfMon raw counters
-
-  The UsageMonitor versions are in comments next to each; retest after every Rainmeter update.
-- [ ] **Removable drives may show "(removed)"** (unverified): `diskTemplate.inc` `[mDiskType]` matches both its IfBelow and IfAbove for Type 2
 
 ## 🎯 Next
 
 - [ ] **°F temperatures** (S, ~0): the temp ring and its levels assume °C (full at 100). Add `tempMax` and a unit for HWiNFO set to °F
-- [ ] **More from HWiNFO** (M, ~0): the live CPU clock (fixes the base-clock issue without UsageMonitor), plus GPU load, CPU/GPU power and VRAM, through one generic sensor template. Each sensor has to be ticked in HWiNFO first
+- [ ] **More from HWiNFO** (M, ~0): GPU load, CPU/GPU power and VRAM, through one generic sensor template. Each sensor has to be ticked in HWiNFO first
 - [ ] **Icons** (S, ~0)
   - [x] Disk and download/upload icons are picked on the appearance page: classic plus 4 disk and 5 arrow styles at 96 px, in `@Resources\Icons` (licences in `credits.txt`). Default stays classic
   - [ ] Make the other icons sharp: the 32 px PNGs are drawn at 48 px at 200 %, so re-export them at 96 px
   - [ ] Optional: the icon tint follows the warning colour
-- [ ] **Publish 2.0** (S): test-install `dist\NeoGauge_2.0.rmskin` on a clean Windows (Sandbox), merge PR #1, tag `v2.0`, attach the package to the GitHub release, remove `NeoGauge_1.0.rmskin` from the repo
+- [ ] **Test-install 2.1** (S): run the released `NeoGauge_2.1.rmskin` on a clean Windows (Sandbox), as a new install and as an update from 2.0
 
 ## 💡 Later: visual ideas (opt-in, off by default)
 
@@ -57,12 +50,6 @@ The backlog: what's next, ideas for later, and what 2.0 finished. Each item has 
 
 ## 🧹 Cleanup
 
-- [ ] **Stale text**:
-  - Skin `Information=` strings still say "Settings.ini skin" and "Shared Memory support" (it's Gadget reporting)
-  - `Config.ini` info line doesn't mention the effects page
-- [ ] **Small fixes**:
-  - `[mCoreFreqRaw]` gets `UpdateDivider=-1` (the base clock never changes)
-  - `upload.ini` `SysInfoData=0` becomes `Best` (silences a log note)
 - [ ] **Unused**:
   - `@Resources/Images/` (old media-player icons, CC BY-ND)
   - the `[pieCommon]` style
@@ -77,6 +64,18 @@ The backlog: what's next, ideas for later, and what 2.0 finished. Each item has 
 - **Real blur glow** (Rainmeter has none)
 - **GPU load via PerfMon** (no `_Total`; use HWiNFO)
 - **Per-process RAM lists** (AdvancedCPU-class cost)
+
+## ✅ Done (2.1)
+
+- **Rainmeter 5 only**: CPU top process (every 3 s), live core clocks and drive activity use UsageMonitor, which crashed Rainmeter 4.5.28; the background bars fill the screen again (Rainmeter 5 gives the work area in logical pixels); the package needs Rainmeter 5 and ships with `scale=1`
+- **CPU threads grid fixed**: its geometry moved to `Styles\threadGrid.inc`, included after `size` is known (the formulas kept a literal `#size#`)
+- **Full check on Rainmeter 5** (every gauge left, right, without margins and without sensors, plus every settings page), and what it turned up:
+  - CPU, GPU and pump temperature: the text sat too high, and lost its start in the right layout, because redeclaring `[mainText]` moved it before the divider
+  - Temperature and fan gauges flashed "no sensor" for 2 s after every load; drive activity flashed 100 %
+  - Right layout: the divider ran into the ring with wide margins, and icons were misplaced with no margins
+  - Clock ring: month and year showed the wrong progress (8 % for month on 30 December)
+  - Missing drives show "removed" without log errors; battery status and small text are no longer cut off; a volume click exactly at 3 or 9 o'clock works
+  - Manage shows the details of every skin (it can't read `[Metadata]` through an include, so `metadataTemplate.inc` is gone), and the descriptions are up to date
 
 ## ✅ Done (2.0)
 

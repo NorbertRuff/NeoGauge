@@ -13,11 +13,11 @@ Y=r
 StringAlign=RightTop
 
 [dividerStyle]
-X=#edging#*2.8
+X=((#radius#*0.54)+#edging#)
 
 [iconStyle]
-X=#edging#+(#radius#)*4.6
-Y=#edging#+(#radius#)*0.6
+X=((#radius#*4.6)+#edging#)
+Y=((#radius#*0.6)+#edging#)
 W=(#radius#*0.8)
 PreserveAspectRatio=1
 ImageTint=#colorIcon#

@@ -10,27 +10,10 @@ function Update()
 	end
 end -- Update
 
+-- Click on the ring, as x/y from its center (y points down): the angle from
+-- 3 o'clock, clockwise like the ring
 function Angle(x, y)
---	if math.sqrt(math.abs(x) ^ 2 + math.abs(y) ^ 2) <= 20 then
---		SKIN:Bang('!CommandMeasure', 'mWin7Audio', 'ToggleMute')
---		SKIN:Bang('!Update')
-	if x == 0 and y == 0 then
-		SendBang(0)
-	elseif x == 0 and y > 0 then
-		SendBang(math.pi / 2)
-	elseif y == 0 and x > 0 then
-		SendBang(math.pi)
-	elseif x == 0 and y < 0 then
-		SendBang(math.pi * 1.5)
-	elseif x > 0 and y > 0 then
-		SendBang(math.atan(y / x))
-	elseif x < 0 and y > 0 then
-		SendBang(math.atan(math.abs(x) / y) + math.pi / 2)
-	elseif x < 0 and y < 0 then
-		SendBang(math.atan(math.abs(y) / math.abs(x)) + math.pi)
-	elseif x > 0 and y < 0 then
-		SendBang(math.atan(x / math.abs(y)) + math.pi * 1.5)
-	end
+	SendBang(math.atan2(y, x) % (2 * math.pi))
 end -- Angle
 
 function SendBang(rangle)

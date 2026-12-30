@@ -46,7 +46,8 @@ RegHKey=HKEY_CURRENT_USER
 RegKey=SOFTWARE\HWiNFO64\VSB
 RegValue=#fanRpmRegValue#
 ; This measure is for display only - shows "N/A" for invalid values
-Substitute="Unknown":"N/A","-1":"N/A","":"N/A"
+RegExpSubstitute=1
+Substitute="^(0|-1|Unknown)?$":"N/A"
 
 [mPercent]
 Measure=Calc
@@ -54,6 +55,9 @@ Measure=Calc
 ; Roundline meter expects values 0-1 (as a fraction, like temp and network templates)
 Formula=mRpm/#fanMaxRpm#
 DynamicVariables=1
+; Included here, not under [Variables]: Rainmeter inserts the measures after this
+; section, and the check has to run after the sensor is read
+@include8="#@#Templates\noSensorTemplate.inc"
 
 [Variables]
 peakSource=mRpm
@@ -67,7 +71,6 @@ fxAlert=#fanAlert#
 noSensorSource=mRpmDisplay
 noSensorLabel=#fanLabel#
 @include7="#@#Templates\peakTemplate.inc"
-@include8="#@#Templates\noSensorTemplate.inc"
 
 @include5="#@#Templates\ringTemplate.inc"
 

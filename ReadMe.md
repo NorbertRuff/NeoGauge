@@ -8,10 +8,10 @@
 <p align="center">
   <a href="https://github.com/NorbertRuff/NeoGauge/releases/latest"><img src="https://img.shields.io/github/v/release/NorbertRuff/NeoGauge?style=for-the-badge&color=f59800" alt="latest release"></a>
   <a href="https://github.com/NorbertRuff/NeoGauge/releases/latest"><img src="https://img.shields.io/github/downloads/NorbertRuff/NeoGauge/total?style=for-the-badge" alt="downloads"></a>
-  <img src="https://img.shields.io/badge/Rainmeter-4.5%2B-1e90ff?style=for-the-badge" alt="Rainmeter 4.5+">
+  <img src="https://img.shields.io/badge/Rainmeter-5.0%2B-1e90ff?style=for-the-badge" alt="Rainmeter 5.0+">
 </p>
 
-<p align="center"><b><a href="https://github.com/NorbertRuff/NeoGauge/releases/latest">⬇️ Download NeoGauge 2.0</a></b></p>
+<p align="center"><b><a href="https://github.com/NorbertRuff/NeoGauge/releases/latest">⬇️ Download NeoGauge 2.1</a></b></p>
 
 NeoGauge is based on Flying Hyrax's [Circoustwo](https://www.deviantart.com/flyinghyrax) design. Version 2.0 (November 2026) is a rework of the 2023 release: animated rings, warning colours, a much larger config tool, easy HWiNFO setup, and about a third of the CPU use of 1.0. See the [2.0 release notes](https://github.com/NorbertRuff/NeoGauge/releases/tag/v2.0) for the full list.
 
@@ -70,25 +70,23 @@ Load any of these from Rainmeter's Manage window, under `NeoGauge`:
 
 ## Installation
 
-Needs Windows 10 or 11 and [Rainmeter](https://www.rainmeter.net/) 4.5 or newer. [HWiNFO64](https://www.hwinfo.com/download/) is optional, only for the temperature, fan and pump gauges. The Ubuntu Nerd Font ships with the skin and loads automatically.
+Needs 64-bit Windows 10 (version 1903 or later) or 11, and [Rainmeter](https://www.rainmeter.net/) 5.0 or newer. NeoGauge 2.0 is the last version that runs on Rainmeter 4.5. [HWiNFO64](https://www.hwinfo.com/download/) is optional, only for the temperature, fan and pump gauges. The Ubuntu Nerd Font ships with the skin and loads automatically.
 
 1. Install Rainmeter.
-2. Download `NeoGauge_2.0.rmskin` from the [latest release](https://github.com/NorbertRuff/NeoGauge/releases/latest) and double-click it. The config tool opens when the install finishes.
+2. Download `NeoGauge_2.1.rmskin` from the [latest release](https://github.com/NorbertRuff/NeoGauge/releases/latest) and double-click it. The config tool opens when the install finishes.
    Or clone this repository into your Rainmeter skins folder (usually `Documents\Rainmeter\Skins\NeoGauge`) and refresh Rainmeter.
 3. Load the gauges you want from Rainmeter's Manage window.
 4. Set everything up in the config tool (`NeoGauge\Config.ini`).
 
 **Updating from 1.0:** install the new `.rmskin` over the old one. Your `Settings.txt` and appearance values are kept, new settings get their defaults, and the old folder is moved to `Skins\@Backup`. HWiNFO sensor numbers from 1.0 usually point at the wrong sensors, so open the config tool's **sensors** page and press **auto-assign**.
 
+**Updating from 2.0:** install over the old one. Your settings are kept, including **Display scale**: if the gauges are twice as big as they should be, set it to 100 % on the config tool's **system** page.
+
 ### Display scaling (125 % / 150 % / 200 %)
 
-Rainmeter doesn't handle Windows display scaling itself, so on a scaled display Windows stretches the skins and they look blurry. For sharp gauges:
+Rainmeter 5 scales skins to the display by itself, and they stay sharp, so leave **Display scale** on the config tool's **system** page at 100 %. A higher value is multiplied on top: 200 % on a 200 % display makes everything twice as big. (If you cloned the repository, set it to 100 % once; the file holds my own value.) To resize a single gauge, use Rainmeter's own zoom (right-click the gauge > **Settings** > **Zoom**).
 
-1. Right-click `C:\Program Files\Rainmeter\Rainmeter.exe` > **Properties** > **Compatibility** > **Change high DPI settings**.
-2. Tick **Override high DPI scaling behavior**, set it to **Application**, and restart Rainmeter.
-3. On the config tool's **system** page, set **Display scale** to your Windows scale (e.g. 200 %).
-
-Every gauge, font and the config window scale from that one setting. If your gauges jump to new spots after step 2, drag them back once.
+**Coming from Rainmeter 4.5 with the high-DPI override on?** (`Rainmeter.exe` > **Properties** > **Compatibility** > **Change high DPI settings**.) You can leave everything as it is: while the override is on, Rainmeter 5 keeps the gauges at their old size. To switch to Rainmeter 5's own scaling, turn the override off and set **Display scale** back to 100 %, both together.
 
 ## Temperature and fan sensors (HWiNFO)
 
@@ -125,6 +123,7 @@ Load `Config.ini` (the `NeoGauge` root skin) for the settings window. Every clic
 
 **Other handy clicks:**
 - Hover a gauge's main text for its peak values since load; right-click it to reset them.
+- Move the mouse over the CPU temperature gauge for its second sensor (**CPU second line** on the sensors page), or over the GPU or pump gauge for the RPM.
 - Click the CPU text to open Task Manager, or a disk's text to open the drive.
 
 Everything is stored in plain text files that you can also edit by hand ("edit files" in the config window opens them):
@@ -142,7 +141,7 @@ Rainmeter's own CPU and RAM use with the same 17 gauges loaded:
 | RAM in use (working set) | 55 MB | 66-67 MB | ~71 MB |
 | RAM owned by Rainmeter (private) | 26-27 MB | ~32 MB | - |
 
-- **CPU is much lower on average** mainly because the CPU gauge's top-process check (the AdvancedCPU plugin, the most expensive measure in the suite) runs every 30 s instead of every 3 s. Other updates are trimmed to what's visible too: HWiNFO sensors are read every 2 s (as often as HWiNFO refreshes them), the background bar draws once, and uptime updates every 10 s.
+- **CPU is much lower on average** mainly because the CPU gauge's top-process check (the AdvancedCPU plugin, the most expensive measure in the suite) ran every 30 s instead of every 3 s. Since 2.1 it uses Rainmeter 5's UsageMonitor, which is cheap enough to refresh the name every 3 s: run side by side on Rainmeter 5.0.3, 2.1 used no more CPU than 2.0 (17 % and 21 % of one core). Other updates are trimmed to what's visible too: HWiNFO sensors are read every 2 s (as often as HWiNFO refreshes them), the background bar draws once, and uptime updates every 10 s.
 - **The ring animations are most of what's left** (~12 % of one core on average with balanced). A gauge redraws 20 times a second only while its ring moves, then goes idle, so busy gauges (CPU, network, disk activity) cause the peaks. The **light** or **off** preset removes most of that cost.
 - **RAM is ~10 MB higher** than 1.0: 2.0 draws the gauges at full display resolution (4x the pixels at 200 % scaling) and adds the effect meters and a small Lua script per gauge.
 - **The CPU threads grid** (16 small rings, no animation) adds ~2 MB of RAM and no measurable CPU.
@@ -151,7 +150,6 @@ How it was measured (October 2026): Rainmeter 4.5.28 64-bit, Windows 11 Pro 25H2
 
 ## Known issues
 
-- **UsageMonitor crashes Rainmeter 4.5.28** on some PCs, so NeoGauge doesn't use it yet. As a result, the core gauges show the base clock instead of the live one, and the CPU gauge updates its top-process name every 30 s.
 - **Temperatures assume °C.** If HWiNFO is set to °F, the temperature rings and warning levels are off.
 
 Found something else? [Open an issue](https://github.com/NorbertRuff/NeoGauge/issues).
