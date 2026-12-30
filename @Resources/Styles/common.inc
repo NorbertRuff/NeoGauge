@@ -60,7 +60,7 @@ SolidColor=0,0,0,1
 [subTextCommon]
 AntiAlias=1
 ClipStringW=(#radius#*4)
-ClipStringH=(#subTwoLines# = 1 ? (#radius#) : (#radius#*0.5))
+ClipStringH=(#subTwoLines# = 1 ? (#radius#) : (#radius#*0.6))
 ClipString=2
 FontFace=#subFont#
 FontSize=(#radius#*0.32)

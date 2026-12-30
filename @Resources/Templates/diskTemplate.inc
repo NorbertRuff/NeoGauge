@@ -22,7 +22,7 @@
 ;
 ; ERROR HANDLING:
 ;   - Handles removable drives gracefully
-;   - Shows "(removed)" when drive is disconnected
+;   - Shows "removed" when drive is disconnected
 ; ============================================================
 
 [mUsedDisk]
@@ -47,7 +47,7 @@ Total=1
 
 [mDiskPercent]
 Measure=Calc
-Formula=(mUsedDisk / mTotalDisk) * 100
+Formula=(mUsedDisk / Max(mTotalDisk, 1)) * 100
 ; This calculates the actual percentage from bytes
 ; Track peak values automatically
 MinValue=0
@@ -66,10 +66,11 @@ Drive=#diskDrive#:
 IgnoreRemovable=0
 UpdateDivider=#diskTypeUpdateDivider#
 Type=1
-IfBelowAction=[!SetVariable "textA" "(removed)"][!SetVariable "textB" "(removed)"]
-IfBelowValue=3
-IfAboveAction=[!SetVariable "textA" "%1B free"][!SetVariable "textB" "%2B total"]
-IfAboveValue=1
+; 0 = error, 1 = no such drive, 3 and up = a drive. No parentheses in the text:
+; !SetVariable would take it for a formula
+IfCondition=mDiskType < 2
+IfTrueAction=[!SetVariable "textA" "removed"][!SetVariable "textB" "removed"]
+IfFalseAction=[!SetVariable "textA" "%1B free"][!SetVariable "textB" "%2B total"]
 
 [Variables]
 peakSource=mDiskPercent

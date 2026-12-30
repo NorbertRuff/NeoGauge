@@ -123,6 +123,7 @@ Load `Config.ini` (the `NeoGauge` root skin) for the settings window. Every clic
 
 **Other handy clicks:**
 - Hover a gauge's main text for its peak values since load; right-click it to reset them.
+- Move the mouse over the CPU temperature gauge for its second sensor (**CPU second line** on the sensors page), or over the GPU or pump gauge for the RPM.
 - Click the CPU text to open Task Manager, or a disk's text to open the drive.
 
 Everything is stored in plain text files that you can also edit by hand ("edit files" in the config window opens them):

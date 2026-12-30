@@ -34,11 +34,15 @@ RegValue=#tempRegValue#
 MinValue=0
 MaxValue=100
 ; Handle missing or invalid sensor values gracefully
-Substitute="Unknown":"N/A","-1":"N/A","":"N/A"
+RegExpSubstitute=1
+Substitute="^(0|-1|Unknown)?$":"N/A"
 
 [mPercent]
 Measure=Calc
 Formula=(mTemp/100)
+; Included here, not under [Variables]: Rainmeter inserts the measures after this
+; section, and the check has to run after the sensor is read
+@include8="#@#Templates\noSensorTemplate.inc"
 
 [Variables]
 peakSource=mTemp
@@ -52,7 +56,6 @@ fxAlert=#tempAlert#
 noSensorSource=mTemp
 noSensorLabel=#tempLabel#
 @include7="#@#Templates\peakTemplate.inc"
-@include8="#@#Templates\noSensorTemplate.inc"
 
 @include5="#@#Templates\ringTemplate.inc"
 
