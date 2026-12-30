@@ -12,6 +12,7 @@
   VariableFiles lists Settings.txt and every appearance file: on an update the
   installer copies the user's old values into them for keys both versions have.
   ConfigState.inc (git-ignored window state) is written fresh with defaults.
+  Settings.txt is packed with scale=1: the repo's value is for the author's PC.
 
 .PARAMETER Version
   Defaults to componentVersion in Config.ini.
@@ -48,7 +49,7 @@ try {
         'LoadType=Skin'
         'Load=NeoGauge\Config.ini'
         'VariableFiles=' + (($variableFiles | ForEach-Object { 'NeoGauge\' + ($_ -replace '/', '\') }) -join ' | ')
-        'MinimumRainmeter=4.5.18.3727'
+        'MinimumRainmeter=5.0.0.5385'
         'MinimumWindows=6.1'
     ) -join "`r`n"
 
@@ -65,7 +66,11 @@ try {
         $w.Write($text); $w.Dispose()
     }
     Add-Text 'RMSKIN.ini' $rmskinIni
-    foreach ($f in $files) {
+    $settings = '@Resources/Settings.txt'
+    $settingsText = [IO.File]::ReadAllText((Join-Path $root $settings))
+    if ($settingsText -notmatch '(?m)^scale=') { throw "No scale= line in $settings" }
+    Add-Text "Skins/NeoGauge/$settings" ($settingsText -replace '(?m)^scale=[^\r\n]*', 'scale=1')
+    foreach ($f in $files | Where-Object { $_ -ne $settings }) {
         [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, (Join-Path $root $f), "Skins/NeoGauge/$f", 'Optimal') | Out-Null
     }
     Add-Text 'Skins/NeoGauge/@Resources/ConfigState.inc' $state

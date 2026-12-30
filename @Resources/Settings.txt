@@ -105,10 +105,10 @@ disk5Label=SAMSUNG 870 SSD EVO
 
 ; ============================================================
 ; Display scaling
-; Match your Windows display scale: 1 = 100%, 1.5 = 150%, 2 = 200%.
-; Needs Rainmeter.exe > Properties > Compatibility > Change high DPI
-; settings > "Override high DPI scaling behavior: Application", otherwise
-; Windows stretches the skins itself and they look blurry.
+; Makes everything bigger: 1 = 100%, 1.5 = 150%, 2 = 200%.
+; Leave it at 1: Rainmeter 5 follows the Windows display scale by itself.
+; Only if Rainmeter.exe's high-DPI override is on (Properties >
+; Compatibility > Change high DPI settings), match the Windows scale here.
 ; ============================================================
 scale=2
 

@@ -10,23 +10,17 @@ The backlog: what's next, ideas for later, and what 2.0 finished. Each item has 
 ## 🐛 Known issues
 
 - [ ] **Pump has no coolant temperature**: `pumpTemp=Value18` points at a sensor HWiNFO no longer reports (`!` on the sensors page). The H100i pump's RPM is the board's CPU fan header (`pumpRpm=Value7`, which Fan 1 reads too). For coolant temperature, HWiNFO has to read the H100i over USB (iCUE may block it); otherwise the Pump gauge stays unloaded
-- [ ] **UsageMonitor crashes Rainmeter 4.5.28** on this PC. Until a fixed release:
-  - CPU top process uses AdvancedCPU, every 30 s (~20 % of a core at 3 s)
-  - Core gauges show the base clock (PerfMon can't read "Actual Frequency")
-  - Drive activity uses PerfMon raw counters
-
-  The UsageMonitor versions are in comments next to each; retest after every Rainmeter update.
 - [ ] **Removable drives may show "(removed)"** (unverified): `diskTemplate.inc` `[mDiskType]` matches both its IfBelow and IfAbove for Type 2
 
 ## 🎯 Next
 
 - [ ] **°F temperatures** (S, ~0): the temp ring and its levels assume °C (full at 100). Add `tempMax` and a unit for HWiNFO set to °F
-- [ ] **More from HWiNFO** (M, ~0): the live CPU clock (fixes the base-clock issue without UsageMonitor), plus GPU load, CPU/GPU power and VRAM, through one generic sensor template. Each sensor has to be ticked in HWiNFO first
+- [ ] **More from HWiNFO** (M, ~0): GPU load, CPU/GPU power and VRAM, through one generic sensor template. Each sensor has to be ticked in HWiNFO first
 - [ ] **Icons** (S, ~0)
   - [x] Disk and download/upload icons are picked on the appearance page: classic plus 4 disk and 5 arrow styles at 96 px, in `@Resources\Icons` (licences in `credits.txt`). Default stays classic
   - [ ] Make the other icons sharp: the 32 px PNGs are drawn at 48 px at 200 %, so re-export them at 96 px
   - [ ] Optional: the icon tint follows the warning colour
-- [ ] **Publish 2.0** (S): test-install `dist\NeoGauge_2.0.rmskin` on a clean Windows (Sandbox), merge PR #1, tag `v2.0`, attach the package to the GitHub release, remove `NeoGauge_1.0.rmskin` from the repo
+- [ ] **Publish 2.1** (S): test-install `dist\NeoGauge_2.1.rmskin` on a clean Windows (Sandbox), tag `v2.1`, attach the package to the GitHub release (notes in `dist\release-notes-2.1.md`)
 
 ## 💡 Later: visual ideas (opt-in, off by default)
 
@@ -77,6 +71,11 @@ The backlog: what's next, ideas for later, and what 2.0 finished. Each item has 
 - **Real blur glow** (Rainmeter has none)
 - **GPU load via PerfMon** (no `_Total`; use HWiNFO)
 - **Per-process RAM lists** (AdvancedCPU-class cost)
+
+## ✅ Done (2.1)
+
+- **Rainmeter 5 only**: CPU top process (every 3 s), live core clocks and drive activity use UsageMonitor, which crashed Rainmeter 4.5.28; the background bars fill the screen again (Rainmeter 5 gives the work area in logical pixels); the package needs Rainmeter 5 and ships with `scale=1`
+- **CPU threads grid fixed**: its geometry moved to `Styles\threadGrid.inc`, included after `size` is known (the formulas kept a literal `#size#`)
 
 ## ✅ Done (2.0)
 

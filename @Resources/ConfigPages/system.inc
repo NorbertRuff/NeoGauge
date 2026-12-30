@@ -13,7 +13,7 @@ Meter=String
 MeterStyle=sText | sHeader
 Y=(20*#s#)
 Text=Display scale
-ToolTipText=Match your Windows display scale (Settings > Display > Scale).
+ToolTipText=Makes every gauge and this window bigger, on top of the Windows display scale.
 
 [opt_scale_1]
 Meter=String
@@ -51,7 +51,7 @@ Meter=String
 MeterStyle=sText | sNote
 X=(140*#s#)
 Y=(4*#s#)R
-Text=Above 100% this needs Rainmeter.exe > Properties > Compatibility >#CRLF#Change high DPI settings > Override: Application. Otherwise Windows blurs the skins.
+Text=Rainmeter 5 follows the Windows display scale, so leave this at 100%.#CRLF#Match it only if Rainmeter.exe's high-DPI override is on.
 
 ; ------------------------------------------------------------
 ; Fonts

@@ -25,22 +25,15 @@ Processor=#coreNumber#
 MinValue=0
 MaxValue=100
 
-; "Processor Frequency" only reports the rated base clock, which never moves.
-; The live clock is the "Actual Frequency" counter, but PerfMon can't read it
-; (it needs a second base counter), and UsageMonitor, which can, crashes
-; Rainmeter 4.5.28 on this PC. Once that is fixed, switch back to:
-;   Plugin=UsageMonitor / Category=Processor Information /
-;   Counter=Actual Frequency / Name=#perfMonInstance#
+; Live clock ("Processor Frequency" is only the rated base clock)
 [mCoreFreqRaw]
-Measure=Plugin
-Plugin=PerfMon
-PerfMonObject=Processor Information
-PerfMonCounter=Processor Frequency
-PerfMonInstance=#perfMonInstance#
-PerfMonDifference=0
+Measure=UsageMonitor
+Category=Processor Information
+Counter=Actual Frequency
+Name=#perfMonInstance#
 
-; Plugin measures can carry a string value that a String meter would print
-; instead of the number. A Calc has no string value.
+; UsageMonitor's string value is the instance name, which a String meter would
+; print instead of the number. A Calc has no string value.
 [mCoreFreq]
 Measure=Calc
 Formula=mCoreFreqRaw
